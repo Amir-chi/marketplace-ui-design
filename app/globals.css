@@ -44,3 +44,15 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* مثلث پیش‌فرض مرورگر دیده نمی‌شود ولی کلیک روی فلش خودمان هنوز فهرست را باز می‌کند */
+.city-field::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 2.75rem;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}

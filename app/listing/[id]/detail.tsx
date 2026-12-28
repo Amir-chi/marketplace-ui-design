@@ -70,7 +70,7 @@ export function Detail({ id }: { id: string }) {
             </div>
           </div>
           {listing.images.length > 1 && (
-            <ul className="mt-3 flex gap-2 overflow-x-auto p-1">
+            <ul className="mt-3 grid max-w-md grid-cols-6 gap-1 sm:gap-2">
               {listing.images.map((src, i) => (
                 <li key={src}>
                   <button
@@ -78,7 +78,7 @@ export function Detail({ id }: { id: string }) {
                     aria-label={`عکس ${(i + 1).toLocaleString("fa-IR")}`}
                     aria-pressed={i === shown}
                     onClick={() => setShown(i)}
-                    className="relative block size-16 cursor-pointer overflow-hidden rounded-lg aria-pressed:ring-3 aria-pressed:ring-ink"
+                    className="relative block aspect-square w-full cursor-pointer overflow-hidden rounded-lg aria-pressed:ring-3 aria-pressed:ring-ink"
                   >
                     <Photo src={src} alt="" sizes="64px" />
                   </button>
@@ -102,7 +102,10 @@ export function Detail({ id }: { id: string }) {
       {similar.length > 0 && (
         <section className="mt-12 border-t border-line pt-8 md:mt-20 md:pt-12">
           <h2 className="mb-6 text-2xl font-extrabold md:text-3xl">شبیه این</h2>
-          <ListingGrid listings={similar} />
+          {/* در شبکه‌ی ۳ ستونی، کارت چهارم تنها در ردیف دوم نماند */}
+          <div className="sm:max-lg:[&_li:nth-child(4)]:hidden">
+            <ListingGrid listings={similar} />
+          </div>
         </section>
       )}
     </main>

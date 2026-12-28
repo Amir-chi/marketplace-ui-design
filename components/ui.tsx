@@ -21,6 +21,13 @@ export const container = "mx-auto w-full max-w-7xl px-4 md:px-8";
 
 export const iconClass = "size-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]";
 
+/** فلش همه‌ی فهرست‌های کشویی؛ والد باید relative باشد. */
+export const Chevron = () => (
+  <svg aria-hidden viewBox="0 0 24 24" className={`${iconClass} pointer-events-none absolute end-3 top-1/2 -translate-y-1/2`}>
+    <path d="m7 10 5 5 5-5" />
+  </svg>
+);
+
 export function Message({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="py-20 text-center">

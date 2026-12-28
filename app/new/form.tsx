@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { CardBody, Photo } from "@/components/listing-card";
 import { useStore } from "@/components/store";
-import { Button, buttonClass, container, fieldClass, iconClass, Message } from "@/components/ui";
+import { Button, buttonClass, Chevron, container, fieldClass, iconClass, Message } from "@/components/ui";
 import {
   categories, citiesOf, emptyDraft, MAX_PHOTO_BYTES, MAX_PHOTOS, toDigits, toDraft, validateDraft,
   type Category, type Draft, type DraftErrors,
@@ -203,7 +203,7 @@ export function ListingForm({ editId }: { editId?: string }) {
                     autoComplete="off"
                     disabled={draft.negotiable}
                     value={draft.price && !draft.negotiable ? Number(draft.price).toLocaleString("fa-IR") : ""}
-                    onChange={(e) => set({ price: toDigits(e.target.value).slice(0, 12) })}
+                    onChange={(e) => set({ price: toDigits(e.target.value).slice(0, 10) })}
                     aria-invalid={errors.price ? true : undefined}
                     aria-describedby={errors.price ? "price-error price-unit" : "price-unit"}
                     className={`${fieldClass} ps-4 pe-16 disabled:bg-line`}
@@ -221,7 +221,10 @@ export function ListingForm({ editId }: { editId?: string }) {
             <div className="grid gap-8 sm:grid-cols-2 sm:gap-4">
               <div>
                 <Label name="city">شهر</Label>
-                <input {...text("city")} list="cities" maxLength={40} autoComplete="address-level2" className={`${fieldClass} px-4`} />
+                <div className="relative">
+                  <input {...text("city")} list="cities" maxLength={40} autoComplete="address-level2" className={`city-field ${fieldClass} ps-4 pe-10`} />
+                  <Chevron />
+                </div>
                 <datalist id="cities">{citiesOf(listings).map((c) => <option key={c} value={c} />)}</datalist>
                 <ErrorText name="city" errors={errors} />
               </div>

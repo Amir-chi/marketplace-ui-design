@@ -2,7 +2,7 @@
 
 import { ListingGrid } from "@/components/listing-card";
 import { useStore } from "@/components/store";
-import { Button, container, fieldClass, iconClass, Message } from "@/components/ui";
+import { Button, Chevron, container, fieldClass, Message } from "@/components/ui";
 import { categories, citiesOf, filterListings, noFilters, type Category, type Sort } from "@/lib/listings";
 
 const chips: [Category | null, { name: string; bg: string; on: string }][] = [
@@ -14,9 +14,7 @@ function Select({ label, ...props }: React.ComponentProps<"select"> & { label: s
   return (
     <span className="relative flex-1 md:w-44 md:flex-none">
       <select aria-label={label} {...props} className={`${fieldClass} cursor-pointer appearance-none ps-4 pe-10`} />
-      <svg aria-hidden viewBox="0 0 24 24" className={`${iconClass} pointer-events-none absolute end-3 top-1/2 -translate-y-1/2`}>
-        <path d="m7 10 5 5 5-5" />
-      </svg>
+      <Chevron />
     </span>
   );
 }

@@ -28,9 +28,9 @@ export function Photo({ src, alt, fit = "object-cover", sizes, priority }: {
 
 export function PriceTag({ listing, className = "" }: { listing: Listing; className?: string }) {
   return (
-    <p className={`flex w-fit items-center gap-2 rounded-e-lg font-bold ${className}`} style={categoryColors(listing)}>
-      {formatPrice(listing.price)}
-      <span aria-hidden className="size-2.5 rounded-full bg-paper" />
+    <p className={`flex w-fit max-w-full items-center gap-2 rounded-e-lg leading-snug font-bold ${className}`} style={categoryColors(listing)}>
+      <span className="min-w-0">{formatPrice(listing.price)}</span>
+      <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-paper" />
     </p>
   );
 }
